@@ -1,0 +1,40 @@
+{
+  "name": "chess-positions",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "description": "Judge chess positions and analyse them with Stockfish",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/markusbohne/chess-positions.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "copy:stockfish": "node scripts/copy-stockfish.mjs",
+    "predev": "npm run copy:stockfish",
+    "dev": "vite",
+    "prebuild": "npm run copy:stockfish",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit && vue-tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run",
+    "validate:positions": "node scripts/validate-positions.ts"
+  },
+  "dependencies": {
+    "@lichess-org/chessground": "^10.5.0",
+    "chess.js": "^1.4.0",
+    "stockfish": "^19.0.2",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.4"
+  }
+}

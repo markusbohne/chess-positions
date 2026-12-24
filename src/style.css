@@ -1,0 +1,201 @@
+:root {
+  --bg: #f4f1ec;
+  --surface: #ffffff;
+  --surface-hover: #f3efe8;
+  --text: #211f1c;
+  --muted: #625c54;
+  --line: #e0dad0;
+  --control-line: #8b857c;
+  --accent: #245a8d;
+  --accent-hover: #1b4870;
+  --on-accent: #ffffff;
+  --good: #14532d;
+  --good-bg: #e0f3e5;
+  --bad: #8f1d1d;
+  --bad-bg: #fbe6e3;
+  --warn: #92600a;
+  --warn-bg: #fdf3dc;
+  --shadow: 0 1px 2px rgb(60 45 25 / 0.08), 0 6px 20px rgb(60 45 25 / 0.08);
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-family: system-ui, sans-serif;
+  line-height: 1.45;
+  /* A scrollbar that appears must not shift the layout sideways. */
+  scrollbar-gutter: stable;
+}
+
+:root[data-theme='dark'] {
+  --bg: #191816;
+  --surface: #252320;
+  --surface-hover: #33302b;
+  --text: #edeae4;
+  --muted: #b0a99e;
+  --line: #3d3933;
+  --control-line: #827a6f;
+  --accent: #8fbde8;
+  --accent-hover: #aed0f0;
+  --on-accent: #10202f;
+  --good: #9fe0b3;
+  --good-bg: #1d3a28;
+  --bad: #ffb4aa;
+  --bad-bg: #48221f;
+  --warn: #f0c674;
+  --warn-bg: #3d301a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px rgb(0 0 0 / 0.25);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+/* These headings only receive focus from scripts. */
+h2:focus {
+  outline: none;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+input {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--text);
+  background: var(--surface-hover);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+button.quiet {
+  border-color: transparent;
+  background: none;
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+button.quiet:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+button.small {
+  min-height: 2.25rem;
+  padding-block: 0.2rem;
+}
+
+@media (min-width: 56rem) and (max-height: 50rem) {
+  button,
+  input {
+    min-height: 2.25rem;
+    padding-block: 0.25rem;
+  }
+}
+
+.card {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.stack {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* The chips stand for the chess colours and look the same in both themes. */
+.chip {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 1px solid #827a6f;
+  border-radius: 50%;
+}
+
+.chip.white {
+  background: #fff;
+}
+
+.chip.black {
+  background: #1f1d1a;
+}
+
+.chip.equal {
+  background: linear-gradient(90deg, #fff 50%, #1f1d1a 50%);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+.idea/
+
+# Copied from node_modules by scripts/copy-stockfish.mjs
+public/stockfish/

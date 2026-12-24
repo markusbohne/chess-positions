@@ -1,0 +1,36 @@
+[
+  {
+    "id": 0,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "game": "placeholder-game-1",
+    "eval": { "type": "cp", "value": 30 },
+    "bestMoves": ["a7a6", "g8f6"]
+  },
+  {
+    "id": 1,
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+    "game": "placeholder-game-2",
+    "eval": { "type": "mate", "value": 1 },
+    "bestMoves": ["d1d8"]
+  },
+  {
+    "id": 2,
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N5/PPPP1PPP/R1B1KBNR w KQkq - 0 4",
+    "game": "placeholder-game-3",
+    "eval": { "type": "cp", "value": -850 },
+    "bestMoves": ["g1f3"]
+  },
+  {
+    "id": 3,
+    "fen": "8/5pk1/6p1/7p/7P/6P1/5PK1/8 w - - 0 40",
+    "game": "placeholder-game-4",
+    "eval": { "type": "cp", "value": 0 }
+  },
+  {
+    "id": 4,
+    "fen": "8/P5k1/8/8/8/6p1/6K1/8 w - - 0 50",
+    "game": "placeholder-game-5",
+    "eval": { "type": "cp", "value": 900 },
+    "bestMoves": ["a7a8q"]
+  }
+]
