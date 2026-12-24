@@ -1,6 +1,6 @@
 // Checks public/positions.json. Node runs this TypeScript file directly (type stripping).
 import { readFileSync } from 'node:fs'
-import { findIdGaps, parsePositions } from '../src/lib/positions.ts'
+import { findDuplicatePositions, findIdGaps, parsePositions } from '../src/lib/positions.ts'
 
 const file = process.argv[2] ?? new URL('../public/positions.json', import.meta.url)
 
@@ -10,7 +10,7 @@ try {
   const data: unknown = JSON.parse(readFileSync(file, 'utf8'))
   const result = parsePositions(data)
   count = result.positions.length
-  errors = [...result.errors, ...findIdGaps(data)]
+  errors = [...result.errors, ...findIdGaps(data), ...findDuplicatePositions(data)]
 } catch (error) {
   errors = [`Cannot read file: ${error instanceof Error ? error.message : String(error)}`]
 }

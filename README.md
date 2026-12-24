@@ -3,8 +3,8 @@
 A web app for practising chess evaluation: you see a position, decide who is better, and then analyse it with
 Stockfish right in the browser. There is no backend, your progress is kept in local storage.
 
-> **Note:** The five bundled positions are **placeholders**. Their game names and evaluations are not real and
-> only demonstrate the data format.
+The bundled positions come from real games published by [The Week in Chess](https://theweekinchess.com/twic).
+Their evaluations and best moves were computed with Stockfish 19 Lite.
 
 The app has a light and a dark mode. It follows the system setting until you switch with the button in the header.
 
@@ -36,7 +36,13 @@ Before `dev` and `build`, `scripts/copy-stockfish.mjs` copies the engine from `n
 {
   "id": 0,
   "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
-  "game": "placeholder-game-1",
+  "game": {
+    "white": { "name": "Example, Anna", "title": "GM", "elo": 2600 },
+    "black": { "name": "Example, Ben", "title": "IM", "elo": 2450 },
+    "event": "Example Open",
+    "date": "2021-11-08",
+    "result": "1/2-1/2"
+  },
   "eval": { "type": "cp", "value": 30 },
   "bestMoves": ["a7a6", "g8f6"]
 }
@@ -46,7 +52,7 @@ Before `dev` and `build`, `scripts/copy-stockfish.mjs` copies the engine from `n
 | --- | --- |
 | `id` | Integer, consecutive from 0 |
 | `fen` | Complete, legal FEN |
-| `game` | Name of the game, shown with the result |
+| `game` | Object with optional details. `white` and `black` (`name`, `title`, `elo`) are shown next to the board. `event`, `date` (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`) and `result` (`1-0`, `0-1` or `1/2-1/2`) appear only after the answer. Leave out what is unknown, `{}` is valid |
 | `eval` | Always from White's perspective. `cp`: centipawns, `mate`: mate in n moves (positive: White mates, negative: Black mates) |
 | `bestMoves` | Optional, 0 to 3 legal moves in UCI notation (`e2e4`, promotion `a7a8q`) |
 
@@ -57,7 +63,8 @@ A position counts as equal from −50 to +50 centipawns. The value is defined as
 
 1. Append new entries **at the end** and use the next free ID.
 2. Do not change or remove existing IDs, because saved progress refers to them.
-3. Run `npm run validate:positions`.
+3. Run `npm run validate:positions`. It checks the format, IDs, FENs and best moves and reports positions that are
+   already included, even if only the move counters differ.
 4. Push to `main`. The workflow checks the file again and deploys only if it is valid.
 
 At runtime the app skips invalid entries and reports them in the browser console.

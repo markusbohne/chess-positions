@@ -1,11 +1,12 @@
 import { Chess } from 'chess.js'
 import { checkFen, findUciMove } from './chess.ts'
 import type { Evaluation } from './evaluation.ts'
+import { isRecord, validateGame, type GameInfo } from './game.ts'
 
 export interface Position {
   id: number
   fen: string
-  game: string
+  game: GameInfo
   /** Always from White's perspective. */
   eval: Evaluation
   /** UCI notation */
@@ -13,10 +14,6 @@ export interface Position {
 }
 
 const MAX_BEST_MOVES = 3
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
 
 function validateEntry(entry: unknown): { position: Position } | { errors: string[] } {
   if (!isRecord(entry)) return { errors: ['Entry is not an object.'] }
@@ -26,9 +23,7 @@ function validateEntry(entry: unknown): { position: Position } | { errors: strin
   if (!Number.isSafeInteger(id) || (id as number) < 0) {
     errors.push('"id" must be an integer of at least 0.')
   }
-  if (typeof game !== 'string' || game.trim() === '') {
-    errors.push('"game" must be a non-empty string.')
-  }
+  errors.push(...validateGame(game))
 
   if (!isRecord(evaluation) || (evaluation.type !== 'cp' && evaluation.type !== 'mate')) {
     errors.push('"eval" needs the type "cp" or "mate".')
@@ -91,6 +86,27 @@ export function findIdGaps(data: unknown): string[] {
       ? [`Entry ${index}: Expected ID ${index}, found ${entry.id}.`]
       : [],
   )
+}
+
+/**
+ * Only for the validation script: finds positions that occur more than once. Move counters are
+ * ignored because they do not change the position on the board.
+ */
+export function findDuplicatePositions(data: unknown): string[] {
+  if (!Array.isArray(data)) return []
+  const firstIndex = new Map<string, number>()
+  return data.flatMap((entry: unknown, index) => {
+    // Invalid FENs are already reported by parsePositions.
+    if (!isRecord(entry) || typeof entry.fen !== 'string' || checkFen(entry.fen)) return []
+    // chess.js normalises the FEN, e.g. en passant squares that no pawn can use.
+    const key = new Chess(entry.fen).fen().split(' ').slice(0, 4).join(' ')
+    const first = firstIndex.get(key)
+    if (first === undefined) {
+      firstIndex.set(key, index)
+      return []
+    }
+    return [`Entry ${index} (id ${JSON.stringify(entry.id)}): Same position as entry ${first}.`]
+  })
 }
 
 export async function loadPositions(): Promise<Position[]> {

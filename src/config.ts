@@ -1,8 +1,8 @@
 /** Positions count as equal up to and including this absolute value (in centipawns). */
 export const BALANCED_THRESHOLD_CP = 50
 
-/** Increase the version when the storage format changes incompatibly. */
-export const STORAGE_KEY = 'chess-positions:progress:v1'
+/** Increase the version when the storage format or the meaning of existing IDs changes. */
+export const STORAGE_KEY = 'chess-positions:progress:v2'
 
 export const ENGINE_DEPTH = 22
 export const ENGINE_MULTI_PV = 3

@@ -21,7 +21,6 @@ const props = defineProps<{
 const emit = defineEmits<{
   goTo: [ply: number]
   play: [move: Move]
-  flip: []
   toggleEngine: []
   retryEngine: []
 }>()
@@ -151,7 +150,6 @@ watch(
       >
         Next →
       </button>
-      <button type="button" aria-label="Flip board" @click="emit('flip')">Flip</button>
     </div>
 
     <form @submit.prevent="submitTypedMove">
@@ -253,6 +251,13 @@ watch(
   border: 1px solid var(--line);
   border-radius: 8px;
 }
+/* Leaves room for long result details in very low windows. */
+@media (min-width: 56rem) and (max-height: 44rem) {
+  .moves {
+    flex-basis: 3.2rem;
+    height: 3.2rem;
+  }
+}
 .moves p {
   margin: 0;
 }
@@ -281,7 +286,7 @@ watch(
 }
 .controls {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.4rem;
 }
 .controls button {

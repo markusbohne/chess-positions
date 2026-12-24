@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { lineToSan } from '../lib/chess.ts'
+import { formatDate } from '../lib/game.ts'
 import { classify, describeEvaluation, VERDICT_LABELS } from '../lib/evaluation.ts'
 import type { Position } from '../lib/positions.ts'
 import type { Answer } from '../lib/progress.ts'
@@ -10,6 +11,10 @@ const props = defineProps<{ position: Position; answer: Answer }>()
 const bestMoves = computed(() =>
   props.position.bestMoves.flatMap((uci) => lineToSan(props.position.fen, [uci])).join(', '),
 )
+const gameDetails = computed(() => {
+  const { result, event, date } = props.position.game
+  return [result, event, date && formatDate(date)].filter(Boolean).join(', ')
+})
 </script>
 
 <template>
@@ -35,9 +40,9 @@ const bestMoves = computed(() =>
         <dt>Best moves</dt>
         <dd>{{ bestMoves || 'not available' }}</dd>
       </div>
-      <div>
+      <div v-if="gameDetails" class="game">
         <dt>Game</dt>
-        <dd>{{ position.game }}</dd>
+        <dd :title="gameDetails">{{ gameDetails }}</dd>
       </div>
     </dl>
   </section>
@@ -89,6 +94,14 @@ dd {
   dl div {
     display: flex;
     gap: 0.4rem;
+  }
+  dl .game {
+    width: 100%;
+  }
+  .game dd {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 </style>
